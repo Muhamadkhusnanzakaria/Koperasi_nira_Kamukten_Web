@@ -8,7 +8,6 @@ import "./blog-detail.css";
 import { connection } from "next/server";
 import TranslatedContent from "@/components/TranslatedContent";
 
-export const instant = false;
 
 type Announcement = {
   id: string;
