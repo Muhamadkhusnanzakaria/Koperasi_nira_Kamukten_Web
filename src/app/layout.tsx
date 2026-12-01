@@ -41,7 +41,9 @@ export default function RootLayout({
             di dalam SiteChrome menyelesaikan hydration. */}
         <Suspense fallback={null}>
           <LanguageProvider>
-            <SiteChrome>{children}</SiteChrome>
+            <SiteChrome>
+              {children}
+            </SiteChrome>
           </LanguageProvider>
         </Suspense>
       </body>

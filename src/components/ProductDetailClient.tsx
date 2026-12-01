@@ -1,5 +1,6 @@
 "use client";
 
+import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import {
   ArrowLeft,
@@ -43,6 +44,81 @@ export default function ProductDetailClient({
 }) {
   const { language, isLanguageReady } = useLanguage();
   const en = language === "en";
+  const [translations, setTranslations] = useState<Record<string, string>>({});
+
+  // Terjemahkan konten deskriptif saja. Nama merek/nama produk tetap asli.
+  const textsToTranslate = useMemo(() => {
+    const texts = [
+      product.subtitle,
+      product.description,
+      ...Object.entries(product.specifications ?? {}).flatMap(([label, value]) => [
+        label,
+        typeof value === "string" ? value : null,
+      ]),
+      ...relatedProducts.map((item) => item.subtitle),
+    ];
+
+    return [...new Set(texts.filter(
+      (value): value is string => typeof value === "string" && value.trim().length > 0,
+    ))];
+  }, [product.subtitle, product.description, product.specifications, relatedProducts]);
+
+  useEffect(() => {
+    if (!isLanguageReady || !en || textsToTranslate.length === 0) {
+      setTranslations({});
+      return;
+    }
+
+    const controller = new AbortController();
+
+    async function translateContent() {
+      const result: Record<string, string> = {};
+      const batches: string[][] = [];
+      let batch: string[] = [];
+      let batchLength = 0;
+
+      // Batas API: 40 teks, 5.000 karakter per teks, 20.000 karakter per batch.
+      for (const text of textsToTranslate) {
+        if (text.length > 5000) continue;
+        if (batch.length >= 40 || batchLength + text.length > 20000) {
+          if (batch.length) batches.push(batch);
+          batch = [];
+          batchLength = 0;
+        }
+        batch.push(text);
+        batchLength += text.length;
+      }
+      if (batch.length) batches.push(batch);
+
+      for (const texts of batches) {
+        try {
+          const response = await fetch("/api/translate", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ texts }),
+            signal: controller.signal,
+          });
+          if (!response.ok) throw new Error(`Translation API returned ${response.status}`);
+          const data: { translations?: Record<string, string>; warning?: string } = await response.json();
+          Object.assign(result, data.translations ?? {});
+          if (data.warning) console.warn("Translation warning:", data.warning);
+        } catch (error) {
+          if (controller.signal.aborted) return;
+          console.error("Gagal menerjemahkan konten produk:", error);
+        }
+      }
+
+      if (!controller.signal.aborted) setTranslations(result);
+    }
+
+    translateContent();
+    return () => controller.abort();
+  }, [en, isLanguageReady, textsToTranslate]);
+
+  const translate = (value: string | null | undefined) => {
+    if (!value) return value ?? "";
+    return en ? translations[value] ?? value : value;
+  };
 
   if (!isLanguageReady) {
     return <main className="product-detail-page" />;
@@ -92,8 +168,9 @@ export default function ProductDetailClient({
     ([, value]) => value !== null && value !== "",
   );
 
+  const translatedDescription = translate(product.description);
   const intro =
-    product.description ||
+    translatedDescription ||
     (en
       ? `Discover ${product.name}, one of Koperasi Nira Kamukten's products. Further information about its characteristics and specifications will be added based on official cooperative data.`
       : `Kenali ${product.name}, salah satu produk Koperasi Nira Kamukten. Informasi lebih lanjut mengenai karakteristik dan spesifikasi produk akan dilengkapi berdasarkan data resmi koperasi.`);
@@ -124,13 +201,12 @@ export default function ProductDetailClient({
 
           <div className="product-detail-hero__copy">
             <span className="product-detail-kicker">
-              <i /> {product.subtitle || t.product}
+              <i /> {translate(product.subtitle) || t.product}
             </span>
             <h1>{product.name}</h1>
             <p className="product-detail-lead">
-              {product.description || (en ? "Koperasi Nira Kamukten product information." : "Informasi produk Koperasi Nira Kamukten.")}
+              {translate(product.description) || (en ? "Koperasi Nira Kamukten product information." : "Informasi produk Koperasi Nira Kamukten.")}
             </p>
-            <p className="product-detail-intro">{intro}</p>
             <div className="product-detail-actions">
               <Link href="/kontak" className="product-detail-button">
                 <MessageCircle size={17} /> {t.ask} <ArrowRight size={16} />
@@ -178,13 +254,13 @@ export default function ProductDetailClient({
           <div className="product-detail-spec-grid">
             <div className="product-detail-spec">
               <span>{t.productType}</span>
-              <strong>{product.subtitle || t.unavailable}</strong>
+              <strong>{translate(product.subtitle) || t.unavailable}</strong>
             </div>
             {specifications.length > 0 ? (
               specifications.map(([label, value]) => (
                 <div className="product-detail-spec" key={label}>
-                  <span>{label}</span>
-                  <strong>{typeof value === "object" ? JSON.stringify(value) : String(value)}</strong>
+                  <span>{translate(label)}</span>
+                  <strong>{typeof value === "string" ? translate(value) : typeof value === "object" ? JSON.stringify(value) : String(value)}</strong>
                 </div>
               ))
             ) : (
@@ -217,7 +293,7 @@ export default function ProductDetailClient({
                   {item.image_url ? <img src={item.image_url} alt={item.name} /> : <Package size={32} />}
                 </Link>
                 <div>
-                  <span>{item.subtitle || t.product}</span>
+                  <span>{translate(item.subtitle) || t.product}</span>
                   <h3>{item.name}</h3>
                   <Link href={`/produk/${item.slug}`}>{t.viewDetails} <ArrowRight size={14} /></Link>
                 </div>
