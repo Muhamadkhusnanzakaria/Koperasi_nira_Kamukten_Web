@@ -5,6 +5,8 @@ import { createClient } from "@/lib/supabase/server";
 import ProductDetailClient from "@/components/ProductDetailClient";
 import "./product-detail.css";
 
+import ProductDetailScrollReveal from "@/components/ProductsDetailScrollReveal";
+
 export default function ProductDetailPage({
   params,
 }: {
@@ -58,9 +60,13 @@ async function ProductDetailContent({
   }
 
   return (
-    <ProductDetailClient
-      product={product}
-      relatedProducts={relatedProducts ?? []}
-    />
+    <>
+      <ProductDetailClient
+        product={product}
+        relatedProducts={relatedProducts ?? []}
+      />
+
+      <ProductDetailScrollReveal />
+    </>
   );
 }

@@ -20,6 +20,8 @@ import {
 
 import { connection } from "next/server";
 
+import ProductsScrollReveal from "./productsScrollReveal";
+
 import { Suspense } from "react";
 import { createClient } from "@/lib/supabase/server";
 import TranslatedContent from "@/components/TranslatedContent";
@@ -426,6 +428,7 @@ async function ProdukContent() {
           <ArrowRight size={17} />
         </Link>
       </section>
+      <ProductsScrollReveal />
     </main>
     </TranslatedContent>
   );

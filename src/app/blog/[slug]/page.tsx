@@ -7,6 +7,7 @@ import { createClient } from "@/lib/supabase/server";
 import "./blog-detail.css";
 import { connection } from "next/server";
 import TranslatedContent from "@/components/TranslatedContent";
+import BlogScrollReveal from "@/components/BlogScrollReveal";
 
 
 type Announcement = {
@@ -221,6 +222,8 @@ export default async function BlogArticlePage({
           </div>
         </section>
       )}
+
+      <BlogScrollReveal />
     </main>
       </TranslatedContent>
   );

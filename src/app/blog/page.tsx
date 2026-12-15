@@ -12,6 +12,8 @@ import {
 } from "lucide-react";
 import { createClient } from "@/lib/supabase/server";
 
+import BlogScrollReveal from "@/components/BlogScrollReveal";
+
 
 type Announcement = {
   id: string;
@@ -248,6 +250,8 @@ export default async function BlogPage() {
           </button>
         </form>
       </section>
+
+      <BlogScrollReveal />
     </main>
       </TranslatedContent>
   );

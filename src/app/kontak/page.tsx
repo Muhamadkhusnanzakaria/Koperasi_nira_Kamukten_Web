@@ -13,7 +13,10 @@ import {
   ChevronRight,
 } from "lucide-react";
 import ContactForm from "./ContactForm";
+import ContactScrollReveal from "@/components/ContactScrollReavel";
 import "./contact.css";
+
+
 
 const contactInfo = [
   { icon: Phone, title: "Telepon", value: "0822 - 4360 - 7877" },
@@ -121,6 +124,7 @@ export default function KontakPage() {
         </div>
         <Link href="/kontak#form-kontak">Ajukan Kerja Sama <ArrowRight size={17} /></Link>
       </section>
+      <ContactScrollReveal />
     </main>
       </TranslatedContent>
   );

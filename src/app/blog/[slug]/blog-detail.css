@@ -324,3 +324,85 @@
   .blog-detail-page .blog-detail-related .blog-card__image { height: 190px; }
   .blog-detail-page .blog-detail__share { align-items: flex-start; flex-direction: column; }
 }
+
+
+
+/* =========================================
+   BLOG — SMOOTH SCROLL REVEAL
+========================================= */
+
+/* Main section reveal */
+
+.blog-page .blog-reveal,
+.blog-detail-page .blog-reveal {
+  opacity: 0;
+  transform: translate3d(0, 25px, 0);
+  transition:
+    opacity .75s cubic-bezier(.22, 1, .36, 1),
+    transform .75s cubic-bezier(.22, 1, .36, 1);
+  will-change: opacity, transform;
+}
+
+.blog-page .blog-reveal.is-visible,
+.blog-detail-page .blog-reveal.is-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+/* Stagger cards */
+
+.blog-page .blog-reveal-stagger > *,
+.blog-detail-page .blog-reveal-stagger > * {
+  opacity: 0;
+  transform: translate3d(0, 18px, 0);
+  transition:
+    opacity .65s cubic-bezier(.22, 1, .36, 1),
+    transform .65s cubic-bezier(.22, 1, .36, 1);
+}
+
+.blog-page .blog-reveal-stagger.is-visible > *,
+.blog-detail-page .blog-reveal-stagger.is-visible > * {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+/* Sequential delay */
+
+.blog-page .blog-reveal-stagger > *:nth-child(1),
+.blog-detail-page .blog-reveal-stagger > *:nth-child(1) {
+  transition-delay: .08s;
+}
+
+.blog-page .blog-reveal-stagger > *:nth-child(2),
+.blog-detail-page .blog-reveal-stagger > *:nth-child(2) {
+  transition-delay: .17s;
+}
+
+.blog-page .blog-reveal-stagger > *:nth-child(3),
+.blog-detail-page .blog-reveal-stagger > *:nth-child(3) {
+  transition-delay: .26s;
+}
+
+.blog-page .blog-reveal-stagger > *:nth-child(4),
+.blog-detail-page .blog-reveal-stagger > *:nth-child(4) {
+  transition-delay: .35s;
+}
+
+.blog-page .blog-reveal-stagger > *:nth-child(5),
+.blog-detail-page .blog-reveal-stagger > *:nth-child(5) {
+  transition-delay: .44s;
+}
+
+/* Accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+  .blog-page .blog-reveal,
+  .blog-detail-page .blog-reveal,
+  .blog-page .blog-reveal-stagger > *,
+  .blog-detail-page .blog-reveal-stagger > * {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+}
+

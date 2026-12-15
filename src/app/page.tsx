@@ -19,6 +19,7 @@ import {
 } from "lucide-react";
 import { createClient } from "@/lib/supabase/client";
 import { useLanguage } from "@/components/providers/LanguageProvider";
+import HomeScrollReveal from "@/components/HomeScrollReveal";
 
 type HomeProduct = {
   id: string;
@@ -64,6 +65,8 @@ export default function Home() {
   const isEnglish = language === "en";
 
   const [slide, setSlide] = useState(0);
+  const [partnerSlide, setPartnerSlide] = useState(0);
+
   const [products, setProducts] = useState<HomeProduct[]>([]);
   const [news, setNews] = useState<HomeAnnouncement[]>([]);
   const [productsLoading, setProductsLoading] = useState(true);
@@ -156,6 +159,29 @@ export default function Home() {
     },
   ];
 
+  const partners = [
+    {
+      name: "PT SOA",
+      image: "/assets/logo/pt-soa.png",
+    },
+    {
+      name: "Fairtrade",
+      image: "/assets/logo/fairtrade.png",
+    },
+    {
+      name: "Mitra Lainnya",
+      image: "/assets/logo/mitra-lainnya.png",
+    },
+    {
+      name: isEnglish ? "Local Government" : "Pemerintah Daerah",
+      image: null,
+    },
+    {
+      name: isEnglish ? "International Buyers" : "Buyer Internasional",
+      image: null,
+    },
+  ];
+
   const activeSlide = slides[slide];
 
   useEffect(() => {
@@ -165,6 +191,15 @@ export default function Home() {
 
     return () => window.clearInterval(timer);
   }, [slides.length]);
+
+  // PARTNERS CAROUSEL AUTOPLAY
+  useEffect(() => {
+    const timer = window.setInterval(() => {
+      setPartnerSlide((current) => (current + 1) % partners.length);
+    }, 3500);
+
+    return () => window.clearInterval(timer);
+  }, [partners.length]);
 
   useEffect(() => {
     let active = true;
@@ -225,7 +260,7 @@ export default function Home() {
   }
 
   return (
-    <main>
+    <main className="home-page">
       <section className="home-hero" id="beranda">
         <Image
           src="/assets/hero/Pohon Kelapa.jpg"
@@ -540,43 +575,17 @@ export default function Home() {
           <SectionKicker>
             {isEnglish ? "PARTNERS & COLLABORATION" : "MITRA & KOLABORASI"}
           </SectionKicker>
+
           <p>
             {isEnglish
               ? "A collaborative space for business development, improving farmers' capacity, and expanding market access."
               : "Ruang kolaborasi untuk pengembangan usaha, peningkatan kapasitas petani, dan perluasan pasar."}
           </p>
         </div>
-        <div className="partner-logos">
-          <div className="partner-logo">
-            <Image
-              src="/assets/logo/pt-soa.png"
-              alt="Partner logo one"
-              fill
-              sizes="140px"
-            />
-          </div>
-          <div className="partner-logo">
-            <Image
-              src="/assets/logo/fairtrade.png"
-              alt="Fairtrade logo"
-              fill
-              sizes="140px"
-            />
-          </div>
-          <div className="partner-logo">
-            <Image
-              src="/assets/logo/mitra-lainnya.png"
-              alt="Other partner logo"
-              fill
-              sizes="140px"
-            />
-          </div>
-          <div className="partner-text">
-            {isEnglish ? "Local Government" : "Pemerintah Daerah"}
-          </div>
-          <div className="partner-text">
-            {isEnglish ? "International Buyers" : "Buyer Internasional"}
-          </div>
+
+        {/* CAROUSEL MITRA */}
+        <div className="partner-carousel">
+          {/* PERTAHANKAN ISI CAROUSEL KAMU DI SINI */}
         </div>
       </section>
 
@@ -611,6 +620,7 @@ export default function Home() {
           </a>
         </div>
       </section>
+      <HomeScrollReveal />
     </main>
   );
 }

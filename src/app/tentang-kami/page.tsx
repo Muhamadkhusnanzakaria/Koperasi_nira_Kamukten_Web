@@ -3,6 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import GalleryCarousel from "./GalleryCarousel";
+import AboutScrollReveal from "@/components/AboutScrollReveal";
 import { useLanguage } from "@/components/providers/LanguageProvider";
 import {
   ArrowRight,
@@ -335,6 +336,7 @@ export default function TentangKamiPage() {
           </Link>
         </div>
       </section>
+      <AboutScrollReveal />
     </main>
   );
 }

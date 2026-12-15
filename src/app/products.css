@@ -158,3 +158,462 @@
  .products-research__all { margin-top:0; }
  .products-research__cards { grid-template-columns:1fr; }
 }
+
+
+/* PRODUCT VALUE STRIP - TYPOGRAPHY FIX */
+
+.products-value-item strong {
+  font-size: 14px;
+  line-height: 1.35;
+  font-weight: 700;
+}
+
+.products-value-item small {
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+.products-value-icon {
+  flex-basis: 44px;
+  width: 44px;
+  height: 44px;
+}
+
+/* PRODUCT SECTION LABEL */
+.products-eyebrow {
+  font-size: 11px;
+}
+
+/* MOBILE */
+@media (max-width: 650px) {
+  .products-value-item strong {
+    font-size: 12px;
+  }
+
+  .products-value-item small {
+    font-size: 10px;
+    line-height: 1.45;
+  }
+
+  .products-value-icon {
+    flex-basis: 38px;
+    width: 38px;
+    height: 38px;
+  }
+}
+
+
+/* =========================================
+   PRODUCT VALUES — MODERN ORGANIC
+========================================= */
+
+.products-reasons {
+  padding: 28px 25px;
+  gap: 16px;
+  border-radius: 24px;
+  background: linear-gradient(135deg, #f3f7ed, #edf3e6);
+  box-shadow: 0 8px 30px rgba(32, 72, 35, .045);
+}
+
+.products-reasons__title h2 {
+  font-size: 27px;
+  line-height: 1.15;
+}
+
+.products-reason {
+  min-height: 105px;
+  padding: 12px 15px;
+  border-left: 1px solid rgba(95, 130, 83, .15);
+  transition: transform .3s ease;
+}
+
+.products-reason:hover {
+  transform: translateY(-4px);
+}
+
+.products-reason > svg {
+  width: 34px;
+  height: 34px;
+  stroke-width: 1.6;
+}
+
+.products-reason strong {
+  margin: 10px 0 5px;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.products-reason p {
+  font-size: 11px;
+  line-height: 1.55;
+}
+
+/* =========================================
+   PRODUCTION PROCESS — SOFT CARDS
+========================================= */
+
+.products-process {
+  gap: 30px;
+}
+
+.products-process__intro h2 {
+  font-size: 34px;
+  line-height: 1.1;
+}
+
+.products-process__intro p {
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.products-process__steps {
+  gap: 16px;
+}
+
+.products-process__visual {
+  min-height: 125px;
+  border: 1px solid #e5ebdf;
+  border-radius: 20px;
+  background: linear-gradient(
+    145deg,
+    #f8faf4 0%,
+    #edf4e6 100%
+  );
+  box-shadow: 0 7px 20px rgba(31, 73, 34, .045);
+  transition:
+    transform .35s ease,
+    box-shadow .35s ease,
+    background .35s ease;
+}
+
+.products-process__step:hover .products-process__visual {
+  transform: translateY(-6px);
+  background: linear-gradient(
+    145deg,
+    #ffffff,
+    #e9f3df
+  );
+  box-shadow: 0 14px 28px rgba(31, 73, 34, .10);
+}
+
+.products-process__visual > svg {
+  width: 43px;
+  height: 43px;
+  stroke-width: 1.5;
+}
+
+.products-process__visual span {
+  left: 12px;
+  bottom: 12px;
+  width: 28px;
+  height: 28px;
+  font-size: 11px;
+  box-shadow: 0 3px 8px rgba(8, 117, 31, .2);
+}
+
+.products-process__step > strong {
+  margin: 12px 0 5px;
+  font-size: 13px;
+}
+
+.products-process__step > p {
+  font-size: 11px;
+  line-height: 1.55;
+}
+
+.products-process__arrow {
+  top: 48px;
+  right: -19px;
+  opacity: .75;
+}
+
+/* =========================================
+   MOBILE
+========================================= */
+
+@media (max-width: 650px) {
+  .products-reasons {
+    padding: 24px 16px;
+    border-radius: 20px;
+    gap: 10px;
+  }
+
+  .products-reasons__title h2 {
+    font-size: 25px;
+  }
+
+  .products-reason {
+    min-height: 125px;
+    padding: 13px 8px;
+    border-top: 1px solid rgba(95, 130, 83, .15);
+  }
+
+  .products-reason strong {
+    font-size: 12px;
+  }
+
+  .products-reason p {
+    font-size: 10px;
+  }
+
+  .products-process {
+    gap: 20px;
+  }
+
+  .products-process__intro h2 {
+    font-size: 30px;
+  }
+
+  .products-process__steps {
+    gap: 13px;
+  }
+
+  .products-process__visual {
+    min-height: 115px;
+    border-radius: 17px;
+  }
+
+  .products-process__visual > svg {
+    width: 36px;
+    height: 36px;
+  }
+
+  .products-process__step > strong {
+    font-size: 12px;
+  }
+
+  .products-process__step > p {
+    font-size: 10px;
+  }
+}
+
+
+
+/* =====================================
+   RESEARCH SECTION — EDITORIAL STYLE
+===================================== */
+
+.products-research {
+  gap: 30px;
+  align-items: center;
+}
+
+.products-research__visual {
+  min-height: 380px;
+  border-radius: 22px;
+  box-shadow: 0 12px 30px rgba(25, 55, 29, .08);
+}
+
+.products-research__heading {
+  margin-bottom: 20px;
+  gap: 20px;
+}
+
+.products-research__heading h2 {
+  font-size: clamp(27px, 3vw, 36px);
+  line-height: 1.12;
+}
+
+.products-research__heading p {
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.products-research__all {
+  font-size: 12px;
+  transition: transform .25s ease;
+}
+
+.products-research__all:hover {
+  transform: translateX(4px);
+}
+
+/* RESEARCH CARDS */
+
+.products-research__cards {
+  gap: 16px;
+}
+
+.products-research-card {
+  min-height: 250px;
+  padding: 20px;
+  padding-bottom: 48px;
+  border-radius: 18px;
+  background: linear-gradient(
+    145deg,
+    #f8faf3,
+    #eff4e9
+  );
+  box-shadow: 0 7px 22px rgba(24, 43, 25, .045);
+  transition:
+    transform .3s ease,
+    box-shadow .3s ease;
+}
+
+.products-research-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 14px 28px rgba(24, 43, 25, .09);
+}
+
+.products-research-card__tag {
+  padding: 6px 10px;
+  margin-bottom: 12px;
+  font-size: 10px;
+  letter-spacing: .02em;
+  border-radius: 999px;
+}
+
+.products-research-card h3 {
+  font-size: 17px;
+  line-height: 1.3;
+  margin-bottom: 11px;
+}
+
+.products-research-card__meta {
+  gap: 8px;
+  margin-bottom: 12px;
+  font-size: 10px;
+  line-height: 1.5;
+}
+
+.products-research-card > p {
+  font-size: 13px;
+  line-height: 1.65;
+  color: #536254;
+}
+
+.products-research-card > a {
+  position: absolute;
+  left: 20px;
+  bottom: 18px;
+  font-size: 11px;
+  transition: gap .25s ease;
+}
+
+.products-research-card > a:hover {
+  gap: 10px;
+}
+
+.products-research-card__icon {
+  right: 17px;
+  bottom: 15px;
+  width: 27px;
+  height: 27px;
+  opacity: .45;
+}
+
+/* MOBILE */
+
+@media (max-width: 700px) {
+  .products-research {
+    gap: 20px;
+  }
+
+  .products-research__visual {
+    min-height: 230px;
+    border-radius: 18px;
+  }
+
+  .products-research__heading {
+    gap: 10px;
+  }
+
+  .products-research__heading h2 {
+    font-size: 27px;
+    line-height: 1.2;
+  }
+
+  .products-research__heading p {
+    font-size: 13px;
+  }
+
+  .products-research__cards {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+
+  .products-research-card {
+    min-height: auto;
+    padding: 18px 18px 48px;
+    border-radius: 16px;
+  }
+
+  .products-research-card h3 {
+    font-size: 17px;
+  }
+
+  .products-research-card > p {
+    font-size: 13px;
+  }
+}
+
+
+
+/* ======================================
+   PRODUCTS — SCROLL REVEAL ANIMATIONS
+====================================== */
+
+/* Main reveal */
+.products-page .reveal-pending {
+  opacity: 0;
+  transform: translate3d(0, 24px, 0);
+  transition:
+    opacity .75s cubic-bezier(.22, 1, .36, 1),
+    transform .75s cubic-bezier(.22, 1, .36, 1);
+  will-change: opacity, transform;
+}
+
+.products-page .reveal-pending.is-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+/* Stagger containers */
+.products-page .reveal-stagger > * {
+  opacity: 0;
+  transform: translate3d(0, 20px, 0);
+  transition:
+    opacity .65s cubic-bezier(.22, 1, .36, 1),
+    transform .65s cubic-bezier(.22, 1, .36, 1);
+}
+
+.products-page .reveal-stagger.is-visible > * {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+/* Sequential delay */
+.products-page .reveal-stagger > *:nth-child(1) {
+  transition-delay: .08s;
+}
+
+.products-page .reveal-stagger > *:nth-child(2) {
+  transition-delay: .17s;
+}
+
+.products-page .reveal-stagger > *:nth-child(3) {
+  transition-delay: .26s;
+}
+
+.products-page .reveal-stagger > *:nth-child(4) {
+  transition-delay: .35s;
+}
+
+.products-page .reveal-stagger > *:nth-child(5) {
+  transition-delay: .44s;
+}
+
+.products-page .reveal-stagger > *:nth-child(6) {
+  transition-delay: .53s;
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .products-page .reveal-pending,
+  .products-page .reveal-stagger > * {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+}
+

@@ -15,6 +15,8 @@ import {
 } from "lucide-react";
 import { useLanguage } from "@/components/providers/LanguageProvider";
 
+
+
 type Product = {
   id: string;
   name: string;
