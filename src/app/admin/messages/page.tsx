@@ -1,4 +1,3 @@
-
 "use client";
 
 import { useCallback, useEffect, useState } from "react";
@@ -158,33 +157,77 @@ export default function AdminMessagesPage() {
     setLoading(true);
     setError("");
 
-    const supabase = createClient();
+    try {
+      const supabase = createClient();
 
-    const { data, error } = await supabase
-      .from("contact_messages")
-      .select("*")
-      .order("created_at", { ascending: false });
+      const { data, error } = await supabase
+        .from("contact_messages")
+        .select("*")
+        .order("created_at", { ascending: false });
 
-    if (error) {
-      setError(error.message);
+      if (error) {
+        setError(error.message);
+        setMessages([]);
+      } else {
+        setMessages((data ?? []) as Message[]);
+      }
+    } catch (err) {
+      setError(
+        err instanceof Error ? err.message : "Gagal mengambil pesan masuk.",
+      );
       setMessages([]);
-    } else {
-      setMessages((data ?? []) as Message[]);
+    } finally {
+      setLoading(false);
     }
-
-    setLoading(false);
   }, []);
 
   useEffect(() => {
-    fetchMessages();
-  }, [fetchMessages]);
+    let isMounted = true;
+
+    async function loadMessages() {
+      try {
+        const supabase = createClient();
+
+        const { data, error } = await supabase
+          .from("contact_messages")
+          .select("*")
+          .order("created_at", { ascending: false });
+
+        if (!isMounted) return;
+
+        if (error) {
+          setError(error.message);
+          setMessages([]);
+        } else {
+          setMessages((data ?? []) as Message[]);
+        }
+      } catch (err) {
+        if (!isMounted) return;
+
+        setError(
+          err instanceof Error ? err.message : "Gagal mengambil pesan masuk.",
+        );
+        setMessages([]);
+      } finally {
+        if (isMounted) {
+          setLoading(false);
+        }
+      }
+    }
+
+    void loadMessages();
+
+    return () => {
+      isMounted = false;
+    };
+  }, []);
 
   const unreadCount = messages.filter(
-    (message) => message.status === "unread"
+    (message) => message.status === "unread",
   ).length;
 
   const readCount = messages.filter(
-    (message) => message.status === "read"
+    (message) => message.status === "read",
   ).length;
 
   const filteredMessages = messages.filter((message) => {
@@ -219,8 +262,8 @@ export default function AdminMessagesPage() {
     } else {
       setMessages((current) =>
         current.map((item) =>
-          item.id === message.id ? { ...item, status } : item
-        )
+          item.id === message.id ? { ...item, status } : item,
+        ),
       );
 
       if (selectedMessage?.id === message.id) {
@@ -233,7 +276,7 @@ export default function AdminMessagesPage() {
 
   async function handleDelete(message: Message) {
     const confirmed = window.confirm(
-      `Yakin ingin menghapus pesan dari ${message.sender_name}?\n\nPesan yang dihapus tidak dapat dikembalikan.`
+      `Yakin ingin menghapus pesan dari ${message.sender_name}?\n\nPesan yang dihapus tidak dapat dikembalikan.`,
     );
 
     if (!confirmed) return;
@@ -252,7 +295,7 @@ export default function AdminMessagesPage() {
       setError(`Gagal menghapus pesan: ${error.message}`);
     } else {
       setMessages((current) =>
-        current.filter((item) => item.id !== message.id)
+        current.filter((item) => item.id !== message.id),
       );
 
       if (selectedMessage?.id === message.id) {
@@ -281,9 +324,7 @@ export default function AdminMessagesPage() {
         <main className="admin-content">
           <section className="admin-welcome">
             <div>
-              <span className="admin-welcome__date">
-                MANAJEMEN KOMUNIKASI
-              </span>
+              <span className="admin-welcome__date">MANAJEMEN KOMUNIKASI</span>
               <h2>Pesan Masuk</h2>
               <p>
                 Kelola pesan dan pertanyaan yang dikirimkan pengunjung website.
@@ -314,9 +355,7 @@ export default function AdminMessagesPage() {
           <section className="admin-panel message-list-panel">
             <div className="message-list-heading">
               <div>
-                <span className="admin-panel__eyebrow">
-                  DATABASE PESAN
-                </span>
+                <span className="admin-panel__eyebrow">DATABASE PESAN</span>
                 <h2>Daftar Pesan Masuk</h2>
                 <p>Pesan yang tersimpan di Supabase.</p>
               </div>
@@ -504,7 +543,9 @@ export default function AdminMessagesPage() {
 
               <div>
                 <small>Nomor Telepon</small>
-                <strong>{selectedMessage.sender_phone || "Tidak tersedia"}</strong>
+                <strong>
+                  {selectedMessage.sender_phone || "Tidak tersedia"}
+                </strong>
               </div>
 
               <div>
@@ -526,7 +567,7 @@ export default function AdminMessagesPage() {
                 onClick={() =>
                   handleStatusChange(
                     selectedMessage,
-                    selectedMessage.status === "unread" ? "read" : "unread"
+                    selectedMessage.status === "unread" ? "read" : "unread",
                   )
                 }
               >
@@ -543,7 +584,7 @@ export default function AdminMessagesPage() {
 
               <a
                 href={`mailto:${selectedMessage.sender_email}?subject=${encodeURIComponent(
-                  `Re: ${selectedMessage.subject || "Pesan dari website"}`
+                  `Re: ${selectedMessage.subject || "Pesan dari website"}`,
                 )}`}
                 className="message-reply-button"
               >

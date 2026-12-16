@@ -1,6 +1,15 @@
 "use client";
 
-import { Children, cloneElement, isValidElement, useEffect, useMemo, useState, type ReactElement, type ReactNode } from "react";
+import {
+  Children,
+  cloneElement,
+  isValidElement,
+  useEffect,
+  useMemo,
+  useState,
+  type ReactElement,
+  type ReactNode,
+} from "react";
 import { useLanguage } from "@/components/providers/LanguageProvider";
 
 type Props = { children: ReactNode };
@@ -18,10 +27,17 @@ function collectText(node: ReactNode, output: Set<string>) {
   });
 }
 
-function translateTree(node: ReactNode, translations: Record<string, string>): ReactNode {
+function translateTree(
+  node: ReactNode,
+  translations: Record<string, string>,
+): ReactNode {
   return Children.map(node, (child) => {
-    if (typeof child === "string" || typeof child === "number") return translations[String(child)] ?? child;
-    if (isValidElement<{ children?: ReactNode }>(child) && child.props.children !== undefined) {
+    if (typeof child === "string" || typeof child === "number")
+      return translations[String(child)] ?? child;
+    if (
+      isValidElement<{ children?: ReactNode }>(child) &&
+      child.props.children !== undefined
+    ) {
       return cloneElement(child as ReactElement<{ children?: ReactNode }>, {
         children: translateTree(child.props.children, translations),
       });
@@ -45,8 +61,6 @@ export default function TranslatedContent({ children }: Props) {
   useEffect(() => {
     let cancelled = false;
     if (!isLanguageReady || language !== "en") {
-      setTranslations({});
-      setTranslationFailed(false);
       return;
     }
 
@@ -56,7 +70,11 @@ export default function TranslatedContent({ children }: Props) {
       for (const text of sourceTexts) {
         let cached: string | null = memoryCache.get(text) ?? null;
         if (!cached) {
-          try { cached = localStorage.getItem(`${CACHE_PREFIX}${text}`); } catch { cached = null; }
+          try {
+            cached = localStorage.getItem(`${CACHE_PREFIX}${text}`);
+          } catch {
+            cached = null;
+          }
         }
         if (cached) {
           results[text] = cached;
@@ -78,11 +96,18 @@ export default function TranslatedContent({ children }: Props) {
             body: JSON.stringify({ texts: batch }),
           });
           const data = await response.json();
-          if (!response.ok || !data.translations) throw new Error(data.error || "Translation failed");
+          if (!response.ok || !data.translations)
+            throw new Error(data.error || "Translation failed");
           Object.assign(results, data.translations as Record<string, string>);
-          for (const [original, translated] of Object.entries(data.translations as Record<string, string>)) {
+          for (const [original, translated] of Object.entries(
+            data.translations as Record<string, string>,
+          )) {
             memoryCache.set(original, translated);
-            try { localStorage.setItem(`${CACHE_PREFIX}${original}`, translated); } catch { /* storage may be unavailable */ }
+            try {
+              localStorage.setItem(`${CACHE_PREFIX}${original}`, translated);
+            } catch {
+              /* storage may be unavailable */
+            }
           }
           if (cancelled) return;
           setTranslations({ ...results });
@@ -94,10 +119,13 @@ export default function TranslatedContent({ children }: Props) {
     }
 
     void run();
-    return () => { cancelled = true; };
+    return () => {
+      cancelled = true;
+    };
   }, [language, isLanguageReady, sourceKey]);
 
   if (!isLanguageReady || language !== "en") return <>{children}</>;
-  if (translationFailed && Object.keys(translations).length === 0) return <>{children}</>;
+  if (translationFailed && Object.keys(translations).length === 0)
+    return <>{children}</>;
   return <>{translateTree(children, translations)}</>;
 }

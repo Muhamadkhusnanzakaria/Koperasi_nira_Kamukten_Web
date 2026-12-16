@@ -1,4 +1,3 @@
-
 "use client";
 
 import { useEffect, useState } from "react";
@@ -165,9 +164,7 @@ export default function AdminStructurePage() {
       setMembers((data ?? []) as BoardMember[]);
     } catch (err) {
       setError(
-        err instanceof Error
-          ? err.message
-          : "Gagal mengambil data pengurus."
+        err instanceof Error ? err.message : "Gagal mengambil data pengurus.",
       );
       setMembers([]);
     } finally {
@@ -177,7 +174,7 @@ export default function AdminStructurePage() {
 
   async function handleDeleteMember(member: BoardMember) {
     const confirmed = window.confirm(
-      `Apakah kamu yakin ingin menghapus pengurus "${member.name}"? Tindakan ini tidak dapat dibatalkan.`
+      `Apakah kamu yakin ingin menghapus pengurus "${member.name}"? Tindakan ini tidak dapat dibatalkan.`,
     );
 
     if (!confirmed) return;
@@ -200,7 +197,7 @@ export default function AdminStructurePage() {
       setError(
         `Gagal menghapus pengurus: ${
           err instanceof Error ? err.message : "Terjadi kesalahan."
-        }`
+        }`,
       );
     } finally {
       setDeletingId(null);
@@ -208,7 +205,42 @@ export default function AdminStructurePage() {
   }
 
   useEffect(() => {
-    fetchMembers();
+    let isMounted = true;
+
+    async function loadMembers() {
+      try {
+        const supabase = createClient();
+
+        const { data, error } = await supabase
+          .from("board_members")
+          .select("*")
+          .order("sort_order", { ascending: true })
+          .order("created_at", { ascending: false });
+
+        if (!isMounted) return;
+
+        if (error) throw error;
+
+        setMembers((data ?? []) as BoardMember[]);
+      } catch (err) {
+        if (!isMounted) return;
+
+        setError(
+          err instanceof Error ? err.message : "Gagal mengambil data pengurus.",
+        );
+        setMembers([]);
+      } finally {
+        if (isMounted) {
+          setLoading(false);
+        }
+      }
+    }
+
+    void loadMembers();
+
+    return () => {
+      isMounted = false;
+    };
   }, []);
 
   const filteredMembers = members.filter((member) => {
@@ -239,17 +271,19 @@ export default function AdminStructurePage() {
         <main className="admin-content structure-page">
           <section className="structure-welcome">
             <div>
-              <span className="structure-eyebrow">
-                MANAJEMEN ORGANISASI
-              </span>
+              <span className="structure-eyebrow">MANAJEMEN ORGANISASI</span>
               <h2>Kelola Struktur Kepengurusan</h2>
               <p>
-                Kelola nama, jabatan, foto, dan periode kepengurusan
-                Koperasi Nira Kamukten.
+                Kelola nama, jabatan, foto, dan periode kepengurusan Koperasi
+                Nira Kamukten.
               </p>
             </div>
 
-            <Link href="/" target="_blank" className="structure-button structure-button--outline">
+            <Link
+              href="/"
+              target="_blank"
+              className="structure-button structure-button--outline"
+            >
               <Eye size={16} />
               Lihat Website
             </Link>
@@ -306,10 +340,7 @@ export default function AdminStructurePage() {
                   Refresh
                 </button>
 
-                <Link
-                  href="/admin/Structure/new"
-                  className="structure-button"
-                >
+                <Link href="/admin/Structure/new" className="structure-button">
                   <Plus size={16} />
                   Tambah Pengurus
                 </Link>
@@ -387,10 +418,7 @@ export default function AdminStructurePage() {
                           <div className="structure-member">
                             <div className="structure-member-photo">
                               {member.photo_url ? (
-                                <img
-                                  src={member.photo_url}
-                                  alt={member.name}
-                                />
+                                <img src={member.photo_url} alt={member.name} />
                               ) : (
                                 <Users size={20} />
                               )}

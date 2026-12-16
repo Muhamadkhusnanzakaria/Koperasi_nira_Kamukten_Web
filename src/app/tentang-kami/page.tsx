@@ -328,13 +328,13 @@ export default function TentangKamiPage() {
           </div>
 
           <h2>
-            {isEnglish ? "Meet Our Board Members" : "Mengenal Pengurus Kami"}
+            {isEnglish ? "Organizational Structure" : "Struktur Pengurus Kami"}
           </h2>
 
           <p>
             {isEnglish
-              ? "The people who guide and support the cooperative's growth."
-              : "Para pengurus yang berperan dalam mengelola dan mengembangkan Koperasi Nira Kamukten."}
+              ? "Meet the people behind Koperasi Nira Kamukten."
+              : "Mengenal para pengurus yang menjalankan Koperasi Nira Kamukten."}
           </p>
         </div>
 
@@ -343,25 +343,61 @@ export default function TentangKamiPage() {
             {isEnglish ? "Loading board members..." : "Memuat data pengurus..."}
           </p>
         ) : boardMembers.length > 0 ? (
-          <div className="about-page__boardGrid">
-            {boardMembers.map((member) => (
-              <article className="about-page__boardCard" key={member.id}>
-                <div className="about-page__boardPhoto">
-                  {member.photo_url ? (
-                    <img src={member.photo_url} alt={member.name} />
-                  ) : (
-                    <UserRound size={54} strokeWidth={1.4} />
-                  )}
-                </div>
+          (() => {
+            const chair = boardMembers.filter(
+              (m) => m.position.trim().toLowerCase() === "ketua",
+            );
 
-                <div className="about-page__boardInfo">
-                  <h3>{member.name}</h3>
-                  <p>{member.position}</p>
-                  {member.period && <span>{member.period}</span>}
-                </div>
-              </article>
-            ))}
-          </div>
+            const core = boardMembers.filter((m) =>
+              ["sekretaris", "bendahara"].some((role) =>
+                m.position.toLowerCase().includes(role),
+              ),
+            );
+
+            const coreIds = new Set([...chair, ...core].map((m) => m.id));
+            const others = boardMembers.filter((m) => !coreIds.has(m.id));
+
+            const renderMembers = (members: BoardMember[]) =>
+              members.map((member) => (
+                <article className="about-page__boardCard" key={member.id}>
+                  <div className="about-page__boardPhoto">
+                    {member.photo_url ? (
+                      <img src={member.photo_url} alt={member.name} />
+                    ) : (
+                      <UserRound size={42} strokeWidth={1.4} />
+                    )}
+                  </div>
+
+                  <div className="about-page__boardInfo">
+                    <h3>{member.name}</h3>
+                    <p>{member.position}</p>
+                    {member.period && <span>{member.period}</span>}
+                  </div>
+                </article>
+              ));
+
+            return (
+              <div className="about-page__boardStructure">
+                {chair.length > 0 && (
+                  <div className="about-page__boardChair">
+                    {renderMembers(chair)}
+                  </div>
+                )}
+
+                {core.length > 0 && (
+                  <div className="about-page__boardCore">
+                    {renderMembers(core)}
+                  </div>
+                )}
+
+                {others.length > 0 && (
+                  <div className="about-page__boardOthers">
+                    {renderMembers(others)}
+                  </div>
+                )}
+              </div>
+            );
+          })()
         ) : (
           <p className="about-page__boardFeedback">
             {isEnglish

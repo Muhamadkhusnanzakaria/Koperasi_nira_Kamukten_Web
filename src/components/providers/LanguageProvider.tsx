@@ -5,7 +5,7 @@ import {
   useCallback,
   useContext,
   useEffect,
-  useState,
+  useSyncExternalStore,
   type ReactNode,
 } from "react";
 
@@ -18,45 +18,88 @@ type LanguageContextType = {
 };
 
 const LanguageContext = createContext<LanguageContextType | undefined>(
-  undefined
+  undefined,
 );
 
-export function LanguageProvider({
-  children,
-}: {
-  children: ReactNode;
-}) {
-  // Penting: nilai awal harus sama pada server dan browser.
-  const [language, setLanguageState] = useState<Language>("id");
-  const [isLanguageReady, setIsLanguageReady] = useState(false);
+const listeners = new Set<() => void>();
 
-  // localStorage hanya dibaca setelah render/hidrasi pertama selesai.
-  useEffect(() => {
-    try {
-      const savedLanguage = window.localStorage.getItem("site-language");
+let languageOverride: Language | null = null;
 
-      if (savedLanguage === "id" || savedLanguage === "en") {
-        setLanguageState(savedLanguage);
-      }
-    } catch (error) {
-      console.warn("Tidak dapat membaca bahasa tersimpan:", error);
-    } finally {
-      setIsLanguageReady(true);
+function getLanguageSnapshot(): Language {
+  if (languageOverride) return languageOverride;
+
+  try {
+    const saved = window.localStorage.getItem("site-language");
+
+    if (saved === "id" || saved === "en") {
+      return saved;
     }
-  }, []);
+  } catch (error) {
+    console.warn("Tidak dapat membaca bahasa tersimpan:", error);
+  }
+
+  return "id";
+}
+
+function getServerLanguageSnapshot(): Language {
+  return "id";
+}
+
+function subscribeToLanguage(callback: () => void) {
+  listeners.add(callback);
+
+  function handleStorage() {
+    languageOverride = null;
+    callback();
+  }
+
+  window.addEventListener("storage", handleStorage);
+
+  return () => {
+    listeners.delete(callback);
+    window.removeEventListener("storage", handleStorage);
+  };
+}
+
+function getHydrationSnapshot() {
+  return true;
+}
+
+function getServerHydrationSnapshot() {
+  return false;
+}
+
+function subscribeToHydration() {
+  return () => {};
+}
+
+export function LanguageProvider({ children }: { children: ReactNode }) {
+  const language = useSyncExternalStore(
+    subscribeToLanguage,
+    getLanguageSnapshot,
+    getServerLanguageSnapshot,
+  );
+
+  const isLanguageReady = useSyncExternalStore(
+    subscribeToHydration,
+    getHydrationSnapshot,
+    getServerHydrationSnapshot,
+  );
 
   useEffect(() => {
     document.documentElement.lang = language;
   }, [language]);
 
   const setLanguage = useCallback((nextLanguage: Language) => {
-    setLanguageState(nextLanguage);
+    languageOverride = nextLanguage;
 
     try {
       window.localStorage.setItem("site-language", nextLanguage);
     } catch (error) {
       console.warn("Tidak dapat menyimpan pilihan bahasa:", error);
     }
+
+    listeners.forEach((listener) => listener());
   }, []);
 
   return (

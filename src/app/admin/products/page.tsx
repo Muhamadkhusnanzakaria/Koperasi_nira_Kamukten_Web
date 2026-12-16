@@ -143,25 +143,34 @@ export default function AdminProductsPage() {
   const [deletingId, setDeletingId] = useState<string | null>(null);
 
   async function fetchProducts() {
+    const supabase = createClient();
+
     setLoading(true);
     setError("");
 
-    const supabase = createClient();
+    try {
+      const { data, error } = await supabase
+        .from("products")
+        .select("*")
+        .order("sort_order", { ascending: true })
+        .order("created_at", { ascending: false });
 
-    const { data, error } = await supabase
-      .from("products")
-      .select("*")
-      .order("sort_order", { ascending: true })
-      .order("created_at", { ascending: false });
-
-    if (error) {
-      setError(error.message);
+      if (error) {
+        setError(error.message);
+        setProducts([]);
+      } else {
+        setProducts((data ?? []) as Product[]);
+      }
+    } catch (err) {
+      setError(
+        err instanceof Error
+          ? err.message
+          : "Terjadi kesalahan saat mengambil data produk.",
+      );
       setProducts([]);
-    } else {
-      setProducts((data ?? []) as Product[]);
+    } finally {
+      setLoading(false);
     }
-
-    setLoading(false);
   }
 
   function getProductStoragePath(imageUrl: string | null) {
@@ -219,7 +228,47 @@ export default function AdminProductsPage() {
   }
 
   useEffect(() => {
-    fetchProducts();
+    let isMounted = true;
+
+    async function loadProducts() {
+      const supabase = createClient();
+
+      try {
+        const { data, error } = await supabase
+          .from("products")
+          .select("*")
+          .order("sort_order", { ascending: true })
+          .order("created_at", { ascending: false });
+
+        if (!isMounted) return;
+
+        if (error) {
+          setError(error.message);
+          setProducts([]);
+        } else {
+          setProducts((data ?? []) as Product[]);
+        }
+      } catch (err) {
+        if (!isMounted) return;
+
+        setError(
+          err instanceof Error
+            ? err.message
+            : "Terjadi kesalahan saat mengambil data produk.",
+        );
+        setProducts([]);
+      } finally {
+        if (isMounted) {
+          setLoading(false);
+        }
+      }
+    }
+
+    void loadProducts();
+
+    return () => {
+      isMounted = false;
+    };
   }, []);
 
   const filteredProducts = products.filter((product) => {

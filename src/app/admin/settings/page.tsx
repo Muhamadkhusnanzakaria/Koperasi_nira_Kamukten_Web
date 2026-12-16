@@ -25,16 +25,26 @@ import "./settings.css";
 type IdentitySettings = { site_name: string; logo_url: string };
 type ContactSettings = { whatsapp: string; email: string; address: string };
 type SocialSettings = {
-  instagram: string; facebook: string; youtube: string; tiktok: string;
+  instagram: string;
+  facebook: string;
+  youtube: string;
+  tiktok: string;
 };
 
 const defaultIdentity: IdentitySettings = {
   site_name: "Koperasi Nira Kamukten",
   logo_url: "",
 };
-const defaultContact: ContactSettings = { whatsapp: "", email: "", address: "" };
+const defaultContact: ContactSettings = {
+  whatsapp: "",
+  email: "",
+  address: "",
+};
 const defaultSocial: SocialSettings = {
-  instagram: "", facebook: "", youtube: "", tiktok: "",
+  instagram: "",
+  facebook: "",
+  youtube: "",
+  tiktok: "",
 };
 
 const navItems = [
@@ -48,7 +58,12 @@ const navItems = [
   { label: "Pengumuman", href: "/admin/announcements", icon: Newspaper },
   { label: "Pesan Masuk", href: "/admin/messages", icon: Mail },
   { label: "Halaman Statis", href: "/admin/pages", icon: ImageIcon },
-  { label: "Pengaturan", href: "/admin/settings", icon: Settings, active: true },
+  {
+    label: "Pengaturan",
+    href: "/admin/settings",
+    icon: Settings,
+    active: true,
+  },
 ];
 
 function Sidebar() {
@@ -57,14 +72,22 @@ function Sidebar() {
       <Link href="/admin/dashboard" className="admin-brand">
         <span className="admin-brand__mark">✕</span>
         <span className="admin-brand__text">
-          <strong>KOPERASI<br />NIRA KAMUKTEN</strong>
+          <strong>
+            KOPERASI
+            <br />
+            NIRA KAMUKTEN
+          </strong>
           <small>ADMIN PANEL</small>
         </span>
       </Link>
       <div className="admin-sidebar__label">MENU UTAMA</div>
       <nav className="admin-nav" aria-label="Navigasi admin">
         {navItems.map(({ label, href, icon: Icon, active }) => (
-          <Link key={label} href={href} className={`admin-nav__item${active ? " is-active" : ""}`}>
+          <Link
+            key={label}
+            href={href}
+            className={`admin-nav__item${active ? " is-active" : ""}`}
+          >
             <Icon size={19} strokeWidth={1.9} />
             <span>{label}</span>
           </Link>
@@ -73,11 +96,17 @@ function Sidebar() {
       <div className="admin-sidebar__bottom">
         <div className="admin-sidebar__help">
           <span className="admin-help-icon">?</span>
-          <div><strong>Butuh bantuan?</strong><small>Hubungi pengelola sistem</small></div>
+          <div>
+            <strong>Butuh bantuan?</strong>
+            <small>Hubungi pengelola sistem</small>
+          </div>
         </div>
         <div className="admin-user">
           <div className="admin-avatar">A</div>
-          <div><strong>Administrator</strong><small>Admin Koperasi</small></div>
+          <div>
+            <strong>Administrator</strong>
+            <small>Admin Koperasi</small>
+          </div>
           <LogoutButton />
         </div>
       </div>
@@ -98,7 +127,10 @@ function Topbar() {
           <input aria-label="Cari" placeholder="Cari menu atau konten..." />
           <kbd>⌘ K</kbd>
         </label>
-        <button className="admin-icon-button" aria-label="Notifikasi"><Bell size={19} /><i /></button>
+        <button className="admin-icon-button" aria-label="Notifikasi">
+          <Bell size={19} />
+          <i />
+        </button>
         <button className="admin-profile-button">
           <span className="admin-avatar admin-avatar--small">A</span>
           <span>Administrator</span>
@@ -111,7 +143,7 @@ function Topbar() {
 
 function asObject(value: unknown): Record<string, unknown> {
   return value && typeof value === "object" && !Array.isArray(value)
-    ? value as Record<string, unknown>
+    ? (value as Record<string, unknown>)
     : {};
 }
 
@@ -178,15 +210,12 @@ export default function AdminSettingsPage() {
     }
 
     loadSettings();
-    return () => { mounted = false; };
+    return () => {
+      mounted = false;
+    };
   }, []);
 
-  useEffect(() => {
-    if (!logoFile) return;
-    const objectUrl = URL.createObjectURL(logoFile);
-    setLogoPreview(objectUrl);
-    return () => URL.revokeObjectURL(objectUrl);
-  }, [logoFile]);
+  
 
   async function upsertSetting(
     supabase: ReturnType<typeof createClient>,
@@ -226,7 +255,8 @@ export default function AdminSettingsPage() {
       let logoUrl = identity.logo_url;
 
       if (logoFile) {
-        const extension = logoFile.name.split(".").pop()?.toLowerCase() || "png";
+        const extension =
+          logoFile.name.split(".").pop()?.toLowerCase() || "png";
         const safeExtension = /^[a-z0-9]+$/.test(extension) ? extension : "png";
         const path = `settings/site-logo-${Date.now()}.${safeExtension}`;
 
@@ -265,7 +295,10 @@ export default function AdminSettingsPage() {
       setLogoFile(null);
       setSuccess("Pengaturan berhasil disimpan.");
     } catch (saveError) {
-      const message = saveError instanceof Error ? saveError.message : "Terjadi kesalahan yang tidak diketahui.";
+      const message =
+        saveError instanceof Error
+          ? saveError.message
+          : "Terjadi kesalahan yang tidak diketahui.";
       setError(`Gagal menyimpan pengaturan: ${message}`);
     } finally {
       setSaving(false);
@@ -290,7 +323,9 @@ export default function AdminSettingsPage() {
             <section className="admin-panel settings-panel">
               <div className="settings-panel-heading">
                 <div>
-                  <span className="admin-panel__eyebrow">IDENTITAS WEBSITE</span>
+                  <span className="admin-panel__eyebrow">
+                    IDENTITAS WEBSITE
+                  </span>
                   <h2>Logo dan Nama Website</h2>
                   <p>Logo utama untuk identitas website koperasi.</p>
                 </div>
@@ -298,7 +333,11 @@ export default function AdminSettingsPage() {
 
               <div className="settings-logo-layout">
                 <div className="settings-logo-preview">
-                  {logoPreview ? <img src={logoPreview} alt="Pratinjau logo website" /> : <ImageIcon size={34} />}
+                  {logoPreview ? (
+                    <img src={logoPreview} alt="Pratinjau logo website" />
+                  ) : (
+                    <ImageIcon size={34} />
+                  )}
                 </div>
                 <div className="settings-logo-control">
                   <label className="settings-upload-button">
@@ -316,6 +355,7 @@ export default function AdminSettingsPage() {
                         }
                         setError("");
                         setLogoFile(file);
+                        setLogoPreview(URL.createObjectURL(file));
                       }}
                     />
                   </label>
@@ -340,7 +380,9 @@ export default function AdminSettingsPage() {
                 <input
                   id="site-name"
                   value={identity.site_name}
-                  onChange={(event) => setIdentity({ ...identity, site_name: event.target.value })}
+                  onChange={(event) =>
+                    setIdentity({ ...identity, site_name: event.target.value })
+                  }
                   maxLength={150}
                   required
                 />
@@ -352,21 +394,47 @@ export default function AdminSettingsPage() {
                 <div>
                   <span className="admin-panel__eyebrow">INFORMASI PUBLIK</span>
                   <h2>Informasi Kontak</h2>
-                  <p>Informasi yang dapat digunakan pengunjung untuk menghubungi koperasi.</p>
+                  <p>
+                    Informasi yang dapat digunakan pengunjung untuk menghubungi
+                    koperasi.
+                  </p>
                 </div>
               </div>
               <div className="settings-field-grid">
                 <div className="settings-field">
                   <label htmlFor="contact-whatsapp">Nomor WhatsApp</label>
-                  <input id="contact-whatsapp" value={contact.whatsapp} onChange={(event) => setContact({ ...contact, whatsapp: event.target.value })} placeholder="Contoh: 628123456789" />
+                  <input
+                    id="contact-whatsapp"
+                    value={contact.whatsapp}
+                    onChange={(event) =>
+                      setContact({ ...contact, whatsapp: event.target.value })
+                    }
+                    placeholder="Contoh: 628123456789"
+                  />
                 </div>
                 <div className="settings-field">
                   <label htmlFor="contact-email">Email</label>
-                  <input id="contact-email" type="email" value={contact.email} onChange={(event) => setContact({ ...contact, email: event.target.value })} placeholder="email@koperasi.id" />
+                  <input
+                    id="contact-email"
+                    type="email"
+                    value={contact.email}
+                    onChange={(event) =>
+                      setContact({ ...contact, email: event.target.value })
+                    }
+                    placeholder="email@koperasi.id"
+                  />
                 </div>
                 <div className="settings-field settings-field--full">
                   <label htmlFor="contact-address">Alamat</label>
-                  <textarea id="contact-address" rows={3} value={contact.address} onChange={(event) => setContact({ ...contact, address: event.target.value })} placeholder="Masukkan alamat koperasi..." />
+                  <textarea
+                    id="contact-address"
+                    rows={3}
+                    value={contact.address}
+                    onChange={(event) =>
+                      setContact({ ...contact, address: event.target.value })
+                    }
+                    placeholder="Masukkan alamat koperasi..."
+                  />
                 </div>
               </div>
             </section>
@@ -382,30 +450,74 @@ export default function AdminSettingsPage() {
               <div className="settings-field-grid">
                 <div className="settings-field">
                   <label htmlFor="social-instagram">Instagram</label>
-                  <input id="social-instagram" type="url" value={social.instagram} onChange={(event) => setSocial({ ...social, instagram: event.target.value })} placeholder="https://instagram.com/..." />
+                  <input
+                    id="social-instagram"
+                    type="url"
+                    value={social.instagram}
+                    onChange={(event) =>
+                      setSocial({ ...social, instagram: event.target.value })
+                    }
+                    placeholder="https://instagram.com/..."
+                  />
                 </div>
                 <div className="settings-field">
                   <label htmlFor="social-facebook">Facebook</label>
-                  <input id="social-facebook" type="url" value={social.facebook} onChange={(event) => setSocial({ ...social, facebook: event.target.value })} placeholder="https://facebook.com/..." />
+                  <input
+                    id="social-facebook"
+                    type="url"
+                    value={social.facebook}
+                    onChange={(event) =>
+                      setSocial({ ...social, facebook: event.target.value })
+                    }
+                    placeholder="https://facebook.com/..."
+                  />
                 </div>
                 <div className="settings-field">
                   <label htmlFor="social-youtube">YouTube</label>
-                  <input id="social-youtube" type="url" value={social.youtube} onChange={(event) => setSocial({ ...social, youtube: event.target.value })} placeholder="https://youtube.com/..." />
+                  <input
+                    id="social-youtube"
+                    type="url"
+                    value={social.youtube}
+                    onChange={(event) =>
+                      setSocial({ ...social, youtube: event.target.value })
+                    }
+                    placeholder="https://youtube.com/..."
+                  />
                 </div>
                 <div className="settings-field">
                   <label htmlFor="social-tiktok">TikTok</label>
-                  <input id="social-tiktok" type="url" value={social.tiktok} onChange={(event) => setSocial({ ...social, tiktok: event.target.value })} placeholder="https://tiktok.com/@..." />
+                  <input
+                    id="social-tiktok"
+                    type="url"
+                    value={social.tiktok}
+                    onChange={(event) =>
+                      setSocial({ ...social, tiktok: event.target.value })
+                    }
+                    placeholder="https://tiktok.com/@..."
+                  />
                 </div>
               </div>
             </section>
 
-            {error && <div className="settings-feedback settings-feedback--error">{error}</div>}
-            {success && <div className="settings-feedback settings-feedback--success">{success}</div>}
+            {error && (
+              <div className="settings-feedback settings-feedback--error">
+                {error}
+              </div>
+            )}
+            {success && (
+              <div className="settings-feedback settings-feedback--success">
+                {success}
+              </div>
+            )}
 
             <div className="settings-submit-row">
               <button type="submit" disabled={saving || loading}>
                 <Save size={15} />
-                {loading ? "Memuat..." : saving ? "Menyimpan..." : "Simpan Pengaturan"}
+                {loading
+                  ? "Memuat..."
+                  : saving
+                    ? "Menyimpan..."
+                    : "Simpan Pengaturan"}
               </button>
             </div>
           </form>

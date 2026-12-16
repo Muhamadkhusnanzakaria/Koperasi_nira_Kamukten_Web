@@ -847,3 +847,174 @@
     grid-template-columns: 1fr;
   }
 }
+
+
+
+
+
+/* ========================================
+   BOARD STRUCTURE - NATURAL GREEN
+   ======================================== */
+
+.about-page .about-page__board {
+  padding: 85px 6%;
+  background: #f7f9f5;
+}
+
+.about-page .about-page__boardStructure {
+  width: min(1100px, 100%);
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 28px;
+}
+
+.about-page .about-page__boardChair {
+  width: 230px;
+  display: grid;
+  grid-template-columns: 1fr;
+}
+
+.about-page .about-page__boardCore {
+  width: min(540px, 100%);
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 22px;
+}
+
+.about-page .about-page__boardOthers {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 22px;
+}
+
+/* Kartu */
+.about-page .about-page__boardCard {
+  min-width: 0;
+  overflow: hidden;
+  padding: 12px;
+  background: #ffffff;
+  border: 1px solid #e2eade;
+  border-radius: 14px;
+  text-align: center;
+  box-shadow: 0 5px 20px rgba(25, 65, 35, 0.045);
+  transition: transform .25s ease, box-shadow .25s ease;
+}
+
+.about-page .about-page__boardCard:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 28px rgba(25, 65, 35, 0.1);
+}
+
+/* Foto */
+.about-page .about-page__boardPhoto {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 14px;
+  border-radius: 10px;
+  background: #e8efe5;
+  color: #638267;
+}
+
+.about-page .about-page__boardPhoto img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+/* Nama dan jabatan */
+.about-page .about-page__boardInfo h3 {
+  margin: 0 0 7px;
+  color: #194a2c;
+  font-size: 16px;
+  line-height: 1.4;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+.about-page .about-page__boardInfo p {
+  display: inline-block;
+  margin: 0;
+  padding: 5px 11px;
+  border-radius: 30px;
+  background: #eaf2e7;
+  color: #397047;
+  font-size: 12px;
+  line-height: 1.4;
+  font-weight: 600;
+}
+
+.about-page .about-page__boardInfo span {
+  display: block;
+  margin-top: 9px;
+  color: #849084;
+  font-size: 11px;
+}
+
+/* Ketua dibuat lebih menonjol */
+.about-page .about-page__boardChair .about-page__boardCard {
+  padding: 14px;
+  border-color: #cbdcc9;
+}
+
+.about-page .about-page__boardChair .about-page__boardInfo h3 {
+  font-size: 18px;
+}
+
+/* Tablet */
+@media (max-width: 850px) {
+  .about-page .about-page__boardOthers {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* Mobile */
+@media (max-width: 520px) {
+  .about-page .about-page__board {
+    padding: 58px 5%;
+  }
+
+  .about-page .about-page__boardStructure {
+    gap: 20px;
+  }
+
+  .about-page .about-page__boardChair {
+    width: 65%;
+    min-width: 190px;
+  }
+
+  .about-page .about-page__boardCore {
+    gap: 12px;
+  }
+
+  .about-page .about-page__boardOthers {
+    gap: 12px;
+  }
+
+  .about-page .about-page__boardCard {
+    padding: 9px;
+    border-radius: 11px;
+  }
+
+  .about-page .about-page__boardPhoto {
+    margin-bottom: 10px;
+    border-radius: 8px;
+  }
+
+  .about-page .about-page__boardInfo h3 {
+    font-size: 13px;
+  }
+
+  .about-page .about-page__boardInfo p {
+    font-size: 10px;
+    padding: 4px 7px;
+  }
+}

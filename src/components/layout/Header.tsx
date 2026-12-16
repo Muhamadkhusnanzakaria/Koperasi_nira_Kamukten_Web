@@ -15,7 +15,7 @@ export default function Header() {
   const { language, setLanguage } = useLanguage();
 
   const [menuOpen, setMenuOpen] = useState(false);
-  const [mounted, setMounted] = useState(false);
+
   const [logoUrl, setLogoUrl] = useState(DEFAULT_LOGO);
 
   const navItems = [
@@ -28,10 +28,6 @@ export default function Header() {
     { label: language === "id" ? "Blog" : "News", href: "/blog" },
     { label: language === "id" ? "Kontak" : "Contact", href: "/kontak" },
   ];
-
-  useEffect(() => {
-    setMounted(true);
-  }, []);
 
   useEffect(() => {
     let active = true;
@@ -63,7 +59,7 @@ export default function Header() {
   }, []);
 
   function isActive(href: string) {
-    if (!mounted || !pathname) return false;
+    if (!pathname) return false;
     if (href === "/") return pathname === "/";
     return pathname === href || pathname.startsWith(`${href}/`);
   }

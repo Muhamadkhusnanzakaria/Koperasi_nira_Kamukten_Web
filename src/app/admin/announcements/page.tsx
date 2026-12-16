@@ -1,4 +1,3 @@
-
 "use client";
 
 import { useEffect, useState } from "react";
@@ -152,25 +151,71 @@ export default function AdminAnnouncementsPage() {
     setLoading(true);
     setError("");
 
-    const supabase = createClient();
+    try {
+      const supabase = createClient();
 
-    const { data, error } = await supabase
-      .from("announcements")
-      .select("*")
-      .order("created_at", { ascending: false });
+      const { data, error } = await supabase
+        .from("announcements")
+        .select("*")
+        .order("created_at", { ascending: false });
 
-    if (error) {
-      setError(error.message);
+      if (error) {
+        setError(error.message);
+        setAnnouncements([]);
+      } else {
+        setAnnouncements((data ?? []) as Announcement[]);
+      }
+    } catch (err) {
+      setError(
+        err instanceof Error ? err.message : "Gagal mengambil data pengumuman.",
+      );
       setAnnouncements([]);
-    } else {
-      setAnnouncements((data ?? []) as Announcement[]);
+    } finally {
+      setLoading(false);
     }
-
-    setLoading(false);
   }
 
   useEffect(() => {
-    fetchAnnouncements();
+    let isMounted = true;
+
+    async function loadAnnouncements() {
+      try {
+        const supabase = createClient();
+
+        const { data, error } = await supabase
+          .from("announcements")
+          .select("*")
+          .order("created_at", { ascending: false });
+
+        if (!isMounted) return;
+
+        if (error) {
+          setError(error.message);
+          setAnnouncements([]);
+        } else {
+          setAnnouncements((data ?? []) as Announcement[]);
+        }
+      } catch (err) {
+        if (!isMounted) return;
+
+        setError(
+          err instanceof Error
+            ? err.message
+            : "Gagal mengambil data pengumuman.",
+        );
+        setAnnouncements([]);
+      } finally {
+        if (isMounted) {
+          setLoading(false);
+        }
+      }
+    }
+
+    void loadAnnouncements();
+
+    return () => {
+      isMounted = false;
+    };
   }, []);
 
   function getStoragePath(imageUrl: string | null) {
@@ -181,9 +226,7 @@ export default function AdminAnnouncementsPage() {
 
     if (markerIndex === -1) return null;
 
-    return decodeURIComponent(
-      imageUrl.slice(markerIndex + marker.length),
-    );
+    return decodeURIComponent(imageUrl.slice(markerIndex + marker.length));
   }
 
   async function handleDeleteAnnouncement(announcement: Announcement) {
@@ -254,13 +297,10 @@ export default function AdminAnnouncementsPage() {
         <main className="admin-content">
           <section className="admin-welcome">
             <div>
-              <span className="admin-welcome__date">
-                MANAJEMEN INFORMASI
-              </span>
+              <span className="admin-welcome__date">MANAJEMEN INFORMASI</span>
               <h2>Kelola Pengumuman</h2>
               <p>
-                Kelola informasi, berita, dan pengumuman Koperasi Nira
-                Kamukten.
+                Kelola informasi, berita, dan pengumuman Koperasi Nira Kamukten.
               </p>
             </div>
 
@@ -293,9 +333,7 @@ export default function AdminAnnouncementsPage() {
           <section className="admin-panel announcement-list-panel">
             <div className="announcement-list-heading">
               <div>
-                <span className="admin-panel__eyebrow">
-                  DATABASE INFORMASI
-                </span>
+                <span className="admin-panel__eyebrow">DATABASE INFORMASI</span>
                 <h2>Daftar Pengumuman</h2>
                 <p>Data pengumuman yang tersimpan di Supabase.</p>
               </div>

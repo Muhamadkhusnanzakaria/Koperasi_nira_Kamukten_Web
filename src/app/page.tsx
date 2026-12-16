@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
 import { useEffect, useState } from "react";
 import {
   ArrowRight,
@@ -607,10 +608,11 @@ export default function Home() {
               ? "Follow the latest activities, programs, and developments from Koperasi Nira Kamukten."
               : "Ikuti berbagai kegiatan, program, dan perkembangan terbaru dari Koperasi Nira Kamukten."}
           </p>
-          <a href="/blog" className="button-outline-green">
+
+          <Link href="/blog" className="button-outline-green">
             {isEnglish ? "View All Articles" : "Lihat Semua Artikel"}{" "}
             <ArrowRight size={15} />
-          </a>
+          </Link>
         </div>
 
         <div className="news-grid">
