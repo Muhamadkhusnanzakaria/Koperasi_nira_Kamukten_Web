@@ -6,6 +6,7 @@ import Link from "next/link";
 import {
   LayoutDashboard,
   Package,
+  Users,
   FileText,
   Newspaper,
   Mail,
@@ -41,7 +42,11 @@ type Message = {
 const navItems = [
   { label: "Dashboard", href: "/admin/dashboard", icon: LayoutDashboard },
   { label: "Produk", href: "/admin/products", icon: Package },
-  { label: "Penelitian", href: "/admin/research", icon: FileText },
+  {
+    label: "Struktur Kepengurusan",
+    href: "/admin/Structure",
+    icon: Users,
+  },
   { label: "Pengumuman", href: "/admin/announcements", icon: Newspaper },
   { label: "Pesan Masuk", href: "/admin/messages", icon: Mail, active: true },
   { label: "Halaman Statis", href: "/admin/pages", icon: ImageIcon },

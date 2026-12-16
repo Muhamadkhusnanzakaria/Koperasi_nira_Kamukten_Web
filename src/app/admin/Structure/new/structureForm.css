@@ -1,0 +1,306 @@
+
+/* =========================================
+   STRUCTURE FORM - KOPERASI NIRA KAMUKTEN
+========================================= */
+
+.product-form-panel {
+  width: 100%;
+  padding: 30px;
+  background: #ffffff;
+  border: 1px solid #e8eae3;
+  border-radius: 16px;
+  box-shadow: 0 8px 28px rgba(30, 55, 35, 0.045);
+}
+
+.product-form-heading {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 24px;
+  padding-bottom: 24px;
+  margin-bottom: 28px;
+  border-bottom: 1px solid #edf0e9;
+}
+
+.product-form-heading h2 {
+  margin: 9px 0 6px;
+  color: #203e2b;
+  font-size: 23px;
+  font-weight: 650;
+  letter-spacing: -0.5px;
+}
+
+.product-form-heading p {
+  margin: 0;
+  color: #858c81;
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.admin-panel__eyebrow {
+  color: #82917e;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1.7px;
+}
+
+.product-back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 15px;
+  color: #36563d;
+  background: #f5f7f1;
+  border: 1px solid #e6ebdf;
+  border-radius: 9px;
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: 0.2s ease;
+}
+
+.product-back-link:hover {
+  color: #ffffff;
+  background: #31583b;
+  border-color: #31583b;
+}
+
+.product-form {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 23px 25px;
+}
+
+.product-form-field {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  min-width: 0;
+}
+
+.product-form-field label {
+  color: #34483a;
+  font-size: 13px;
+  font-weight: 650;
+}
+
+.product-form-field input:not([type="file"]),
+.product-form-field select {
+  width: 100%;
+  min-height: 46px;
+  padding: 0 14px;
+  color: #27382b;
+  background: #ffffff;
+  border: 1px solid #dfe5da;
+  border-radius: 9px;
+  outline: none;
+  font: inherit;
+  font-size: 13px;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.product-form-field input::placeholder {
+  color: #a4aaa0;
+}
+
+.product-form-field input:focus,
+.product-form-field select:focus {
+  border-color: #64856a;
+  box-shadow: 0 0 0 3px rgba(100, 133, 106, 0.12);
+}
+
+.product-form-field small {
+  color: #92998e;
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+/* Upload foto */
+
+.product-image-upload {
+  width: 100%;
+}
+
+.product-upload-label {
+  display: flex;
+  min-height: 155px;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 10px;
+  padding: 22px;
+  color: #426348;
+  background: #f8faf6;
+  border: 1.5px dashed #bdcdb9;
+  border-radius: 12px;
+  cursor: pointer;
+  text-align: center;
+  transition: 0.2s ease;
+}
+
+.product-upload-label:hover {
+  background: #f0f5ed;
+  border-color: #64856a;
+}
+
+.product-upload-label strong {
+  font-size: 13px;
+}
+
+.product-upload-label small {
+  color: #8b9587;
+  font-size: 11px;
+}
+
+.product-image-preview {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 15px;
+  background: #f8faf6;
+  border: 1px solid #e5ebdf;
+  border-radius: 12px;
+}
+
+.product-image-preview img {
+  width: 112px;
+  height: 112px;
+  object-fit: cover;
+  border-radius: 9px;
+}
+
+.product-image-preview button {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 9px 12px;
+  color: #a23d35;
+  background: #fff3f1;
+  border: 1px solid #f2d9d5;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+/* Informasi publikasi */
+
+.product-publish-note {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  grid-column: 1 / -1;
+  padding: 15px 17px;
+  background: #f5f8f1;
+  border: 1px solid #e5ebdc;
+  border-left: 3px solid #6b8b61;
+  border-radius: 9px;
+}
+
+.product-publish-note strong {
+  color: #36543a;
+  font-size: 12px;
+}
+
+.product-publish-note span {
+  color: #778174;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+/* Pesan error */
+
+.product-form-error {
+  grid-column: 1 / -1;
+  padding: 12px 15px;
+  color: #a33e35;
+  background: #fff3f1;
+  border: 1px solid #f0d7d2;
+  border-radius: 8px;
+  font-size: 12px;
+}
+
+/* Tombol aksi */
+
+.product-form-actions {
+  display: flex;
+  grid-column: 1 / -1;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 12px;
+  padding-top: 22px;
+  border-top: 1px solid #edf0e9;
+}
+
+.product-cancel-button,
+.product-form-actions button {
+  display: inline-flex;
+  min-height: 43px;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 0 19px;
+  border-radius: 9px;
+  font-size: 13px;
+  font-weight: 650;
+  text-decoration: none;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.product-cancel-button {
+  color: #687366;
+  background: #ffffff;
+  border: 1px solid #dfe5da;
+}
+
+.product-cancel-button:hover {
+  background: #f5f7f2;
+}
+
+.product-form-actions button {
+  color: #ffffff;
+  background: #31583b;
+  border: 1px solid #31583b;
+}
+
+.product-form-actions button:hover:not(:disabled) {
+  background: #24452e;
+}
+
+.product-form-actions button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* Responsive */
+
+@media (max-width: 700px) {
+  .product-form-panel {
+    padding: 20px 16px;
+  }
+
+  .product-form-heading {
+    flex-direction: column;
+  }
+
+  .product-form {
+    grid-template-columns: 1fr;
+    gap: 19px;
+  }
+
+  .product-form-actions {
+    flex-direction: column-reverse;
+  }
+
+  .product-cancel-button,
+  .product-form-actions button {
+    width: 100%;
+  }
+
+  .product-publish-note,
+  .product-form-error,
+  .product-form-actions {
+    grid-column: auto;
+  }
+}

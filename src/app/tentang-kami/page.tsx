@@ -2,6 +2,9 @@
 
 import Image from "next/image";
 import Link from "next/link";
+import { useEffect, useState } from "react";
+import { createClient } from "@/lib/supabase/client";
+import { Users, UserRound } from "lucide-react";
 import GalleryCarousel from "./GalleryCarousel";
 import AboutScrollReveal from "@/components/AboutScrollReveal";
 import { useLanguage } from "@/components/providers/LanguageProvider";
@@ -19,9 +22,52 @@ import {
   HandHeart,
 } from "lucide-react";
 
+type BoardMember = {
+  id: string;
+  name: string;
+  position: string;
+  photo_url: string | null;
+  period: string | null;
+  sort_order: number;
+  is_active: boolean;
+};
+
 export default function TentangKamiPage() {
   const { language, isLanguageReady } = useLanguage();
   const isEnglish = language === "en";
+
+  const [boardMembers, setBoardMembers] = useState<BoardMember[]>([]);
+  const [boardLoading, setBoardLoading] = useState(true);
+
+  useEffect(() => {
+    let active = true;
+
+    async function loadBoardMembers() {
+      const supabase = createClient();
+
+      const { data, error } = await supabase
+        .from("board_members")
+        .select("id, name, position, photo_url, period, sort_order, is_active")
+        .eq("is_active", true)
+        .order("sort_order", { ascending: true });
+
+      if (!active) return;
+
+      if (error) {
+        console.error("Gagal memuat pengurus:", error.message);
+      } else {
+        setBoardMembers((data ?? []) as BoardMember[]);
+      }
+
+      setBoardLoading(false);
+    }
+
+    loadBoardMembers();
+
+    return () => {
+      active = false;
+    };
+  }, []);
 
   const milestones = [
     {
@@ -43,14 +89,39 @@ export default function TentangKamiPage() {
   ];
 
   const programs = [
-    { title: isEnglish ? "Employment Social Security" : "BPJS Ketenagakerjaan", icon: ShieldCheck },
+    {
+      title: isEnglish ? "Employment Social Security" : "BPJS Ketenagakerjaan",
+      icon: ShieldCheck,
+    },
     { title: isEnglish ? "Holiday Savings" : "Tabungan Hari Raya", icon: Gift },
-    { title: isEnglish ? "Equipment Subsidies" : "Subsidi Peralatan", icon: Wrench },
-    { title: isEnglish ? "Dwarf Coconut Planting" : "Penanaman Kelapa Genjah", icon: Sprout },
-    { title: isEnglish ? "Social and Education Funds" : "Dana Sosial dan Pendidikan", icon: GraduationCap },
-    { title: isEnglish ? "Work Safety Equipment" : "Perlengkapan Keselamatan Kerja", icon: HardHat },
-    { title: isEnglish ? "Healthy Kitchen Program" : "Dapur Sehat", icon: HeartHandshake },
-    { title: isEnglish ? "Member Prize Draw" : "Doorprize Anggota", icon: HandHeart },
+    {
+      title: isEnglish ? "Equipment Subsidies" : "Subsidi Peralatan",
+      icon: Wrench,
+    },
+    {
+      title: isEnglish ? "Dwarf Coconut Planting" : "Penanaman Kelapa Genjah",
+      icon: Sprout,
+    },
+    {
+      title: isEnglish
+        ? "Social and Education Funds"
+        : "Dana Sosial dan Pendidikan",
+      icon: GraduationCap,
+    },
+    {
+      title: isEnglish
+        ? "Work Safety Equipment"
+        : "Perlengkapan Keselamatan Kerja",
+      icon: HardHat,
+    },
+    {
+      title: isEnglish ? "Healthy Kitchen Program" : "Dapur Sehat",
+      icon: HeartHandshake,
+    },
+    {
+      title: isEnglish ? "Member Prize Draw" : "Doorprize Anggota",
+      icon: HandHeart,
+    },
   ];
 
   if (!isLanguageReady) {
@@ -96,7 +167,10 @@ export default function TentangKamiPage() {
       </section>
 
       <section className="about-page__intro">
-        <div className="about-page__introImage" style={{ position: "relative" }}>
+        <div
+          className="about-page__introImage"
+          style={{ position: "relative" }}
+        >
           <Image
             src="/assets/about/about-profile.jpg"
             alt={
@@ -110,8 +184,14 @@ export default function TentangKamiPage() {
           <div className="about-page__imageNote">
             <span className="about-page__noteMark">N</span>
             <span>
-              <strong>{isEnglish ? "Rooted in farmers" : "Berangkat dari petani"}</strong>
-              <small>{isEnglish ? "Moving forward together with members" : "Bergerak bersama anggota"}</small>
+              <strong>
+                {isEnglish ? "Rooted in farmers" : "Berangkat dari petani"}
+              </strong>
+              <small>
+                {isEnglish
+                  ? "Moving forward together with members"
+                  : "Bergerak bersama anggota"}
+              </small>
             </span>
           </div>
         </div>
@@ -137,7 +217,9 @@ export default function TentangKamiPage() {
           <div className="about-page__factRow">
             <div>
               <strong>3</strong>
-              <span>{isEnglish ? "Member districts" : "Kecamatan wilayah anggota"}</span>
+              <span>
+                {isEnglish ? "Member districts" : "Kecamatan wilayah anggota"}
+              </span>
             </div>
             <div>
               <strong>2012</strong>
@@ -168,7 +250,9 @@ export default function TentangKamiPage() {
             const Icon = item.icon;
             return (
               <article className="about-page__milestone" key={item.year}>
-                <div className="about-page__milestoneIcon"><Icon size={25} /></div>
+                <div className="about-page__milestoneIcon">
+                  <Icon size={25} />
+                </div>
                 <span className="about-page__year">{item.year}</span>
                 <h3>{item.title}</h3>
                 <p>{item.description}</p>
@@ -236,6 +320,57 @@ export default function TentangKamiPage() {
         </div>
       </section>
 
+      <section className="about-page__board">
+        <div className="about-page__sectionHeading">
+          <div className="about-page__eyebrowDark">
+            <span />
+            {isEnglish ? "OUR LEADERSHIP" : "STRUKTUR KEPENGURUSAN"}
+          </div>
+
+          <h2>
+            {isEnglish ? "Meet Our Board Members" : "Mengenal Pengurus Kami"}
+          </h2>
+
+          <p>
+            {isEnglish
+              ? "The people who guide and support the cooperative's growth."
+              : "Para pengurus yang berperan dalam mengelola dan mengembangkan Koperasi Nira Kamukten."}
+          </p>
+        </div>
+
+        {boardLoading ? (
+          <p className="about-page__boardFeedback">
+            {isEnglish ? "Loading board members..." : "Memuat data pengurus..."}
+          </p>
+        ) : boardMembers.length > 0 ? (
+          <div className="about-page__boardGrid">
+            {boardMembers.map((member) => (
+              <article className="about-page__boardCard" key={member.id}>
+                <div className="about-page__boardPhoto">
+                  {member.photo_url ? (
+                    <img src={member.photo_url} alt={member.name} />
+                  ) : (
+                    <UserRound size={54} strokeWidth={1.4} />
+                  )}
+                </div>
+
+                <div className="about-page__boardInfo">
+                  <h3>{member.name}</h3>
+                  <p>{member.position}</p>
+                  {member.period && <span>{member.period}</span>}
+                </div>
+              </article>
+            ))}
+          </div>
+        ) : (
+          <p className="about-page__boardFeedback">
+            {isEnglish
+              ? "No active board members available."
+              : "Belum ada data pengurus aktif."}
+          </p>
+        )}
+      </section>
+
       <section className="about-page__programSection">
         <div className="about-page__sectionHeading">
           <div className="about-page__eyebrowDark">
@@ -257,7 +392,9 @@ export default function TentangKamiPage() {
             const Icon = item.icon;
             return (
               <article className="about-page__programCard" key={item.title}>
-                <div><Icon size={29} strokeWidth={1.8} /></div>
+                <div>
+                  <Icon size={29} strokeWidth={1.8} />
+                </div>
                 <h3>{item.title}</h3>
               </article>
             );
@@ -268,7 +405,8 @@ export default function TentangKamiPage() {
       <section className="about-page__gallerySection">
         <div className="about-page__sectionHeading">
           <div className="about-page__eyebrowDark">
-            <span /> {isEnglish ? "COOPERATIVE DOCUMENTATION" : "DOKUMENTASI KOPERASI"}
+            <span />{" "}
+            {isEnglish ? "COOPERATIVE DOCUMENTATION" : "DOKUMENTASI KOPERASI"}
           </div>
           <h2>
             {isEnglish
@@ -296,13 +434,17 @@ export default function TentangKamiPage() {
             </span>
           </div>
           <Link href="/galeri" className="about-page__galleryButton">
-            {isEnglish ? "View All Gallery" : "Lihat Semua Galeri"} <ArrowRight size={17} />
+            {isEnglish ? "View All Gallery" : "Lihat Semua Galeri"}{" "}
+            <ArrowRight size={17} />
           </Link>
         </div>
       </section>
 
       <section className="about-page__closing">
-        <div className="about-page__closingImage" style={{ position: "absolute", inset: 0 }}>
+        <div
+          className="about-page__closingImage"
+          style={{ position: "absolute", inset: 0 }}
+        >
           <Image
             src="/assets/about/Lembah Tropis Saat Matahari Terbenam.png"
             alt={

@@ -13,15 +13,16 @@ import {
   Mail,
   MessageSquareText,
   Package,
+  Users,
   Plus,
   Search,
   Settings,
   TrendingUp,
-  Users,
   Eye,
   Newspaper,
 } from "lucide-react";
 import "../admin.css";
+import "../products/products.css";
 import LogoutButton from "@/components/admin/LogoutButton";
 
 const stats = [
@@ -122,7 +123,11 @@ const navItems = [
     active: true,
   },
   { label: "Produk", href: "/admin/products", icon: Package, badge: "3" },
-  { label: "Penelitian", href: "/admin/research", icon: FileText },
+  {
+    label: "Struktur Kepengurusan",
+    href: "/admin/Structure",
+    icon: Users,
+  },
   { label: "Pengumuman", href: "/admin/announcements", icon: Newspaper },
   { label: "Pesan Masuk", href: "/admin/messages", icon: Mail },
   { label: "Halaman Statis", href: "/admin/pages", icon: ImageIcon },

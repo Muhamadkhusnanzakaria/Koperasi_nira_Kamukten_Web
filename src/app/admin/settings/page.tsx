@@ -3,9 +3,19 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import {
-  LayoutDashboard, Package, FileText, Newspaper, Mail,
-  Image as ImageIcon, Settings, Search, Bell, ChevronDown,
-  Upload, Save, Trash2,
+  LayoutDashboard,
+  Package,
+  Users,
+  Newspaper,
+  Mail,
+  Image as ImageIcon,
+  Settings,
+  Search,
+  Bell,
+  ChevronDown,
+  Upload,
+  Save,
+  Trash2,
 } from "lucide-react";
 import LogoutButton from "@/components/admin/LogoutButton";
 import { createClient } from "@/lib/supabase/client";
@@ -30,7 +40,11 @@ const defaultSocial: SocialSettings = {
 const navItems = [
   { label: "Dashboard", href: "/admin/dashboard", icon: LayoutDashboard },
   { label: "Produk", href: "/admin/products", icon: Package },
-  { label: "Penelitian", href: "/admin/research", icon: FileText },
+  {
+    label: "Struktur Kepengurusan",
+    href: "/admin/Structure",
+    icon: Users,
+  },
   { label: "Pengumuman", href: "/admin/announcements", icon: Newspaper },
   { label: "Pesan Masuk", href: "/admin/messages", icon: Mail },
   { label: "Halaman Statis", href: "/admin/pages", icon: ImageIcon },

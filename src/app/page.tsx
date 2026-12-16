@@ -39,6 +39,16 @@ type HomeAnnouncement = {
   published_at: string | null;
 };
 
+type HomeBoardMember = {
+  id: string;
+  name: string;
+  position: string;
+  photo_url: string | null;
+  period: string | null;
+  sort_order: number;
+  is_active: boolean;
+};
+
 function SectionKicker({ children }: { children: React.ReactNode }) {
   return (
     <div className="section-kicker">
@@ -69,6 +79,8 @@ export default function Home() {
 
   const [products, setProducts] = useState<HomeProduct[]>([]);
   const [news, setNews] = useState<HomeAnnouncement[]>([]);
+  const [boardMembers, setBoardMembers] = useState<HomeBoardMember[]>([]);
+  const [boardMembersLoading, setBoardMembersLoading] = useState(true);
   const [productsLoading, setProductsLoading] = useState(true);
   const [newsLoading, setNewsLoading] = useState(true);
 
@@ -206,20 +218,29 @@ export default function Home() {
     const supabase = createClient();
 
     async function loadHomeContent() {
-      const [productsResult, newsResult] = await Promise.all([
-        supabase
-          .from("products")
-          .select("id, name, description, subtitle, slug, image_url")
-          .eq("status", "published")
-          .order("sort_order", { ascending: true })
-          .limit(3),
-        supabase
-          .from("announcements")
-          .select("id, title, slug, excerpt, image_url, published_at")
-          .eq("status", "published")
-          .order("published_at", { ascending: false })
-          .limit(3),
-      ]);
+      const [productsResult, boardMembersResult, newsResult] =
+        await Promise.all([
+          supabase
+            .from("products")
+            .select("id, name, description, subtitle, slug, image_url")
+            .eq("status", "published")
+            .order("sort_order", { ascending: true })
+            .limit(3),
+          supabase
+            .from("board_members")
+            .select(
+              "id, name, position, photo_url, period, sort_order, is_active",
+            )
+            .eq("is_active", true)
+            .order("sort_order", { ascending: true })
+            .limit(3),
+          supabase
+            .from("announcements")
+            .select("id, title, slug, excerpt, image_url, published_at")
+            .eq("status", "published")
+            .order("published_at", { ascending: false })
+            .limit(3),
+        ]);
 
       if (!active) return;
 
@@ -237,6 +258,17 @@ export default function Home() {
       } else {
         console.error("Gagal memuat berita Home:", newsResult.error.message);
       }
+
+      if (!boardMembersResult.error) {
+        setBoardMembers((boardMembersResult.data ?? []) as HomeBoardMember[]);
+      } else {
+        console.error(
+          "Gagal memuat pengurus Home:",
+          boardMembersResult.error.message,
+        );
+      }
+
+      setBoardMembersLoading(false);
 
       setProductsLoading(false);
       setNewsLoading(false);
@@ -417,6 +449,57 @@ export default function Home() {
           </a>
         </div>
         <div className="about-ornament" aria-hidden="true" />
+      </section>
+      <section className="home-board-section section-wrap">
+        <div className="center-heading">
+          <div className="section-kicker centered-kicker">
+            <span />
+            {isEnglish ? "OUR LEADERSHIP" : "PENGURUS KOPERASI"}
+            <span />
+          </div>
+
+          <h2>
+            {isEnglish ? "Meet Our Board Members" : "Mengenal Pengurus Kami"}
+          </h2>
+
+          <p>
+            {isEnglish
+              ? "The people who guide and develop our cooperative."
+              : "Mengenal para pengurus yang berperan dalam mengembangkan koperasi."}
+          </p>
+        </div>
+
+        <div className="home-board-grid">
+          {boardMembersLoading ? (
+            <p>Memuat data pengurus...</p>
+          ) : boardMembers.length > 0 ? (
+            boardMembers.map((member) => (
+              <article className="home-board-card" key={member.id}>
+                <div className="home-board-photo">
+                  {member.photo_url ? (
+                    <img src={member.photo_url} alt={member.name} />
+                  ) : (
+                    <Users size={48} />
+                  )}
+                </div>
+
+                <div className="home-board-info">
+                  <h3>{member.name}</h3>
+                  <p>{member.position}</p>
+                </div>
+              </article>
+            ))
+          ) : (
+            <p>Belum ada data pengurus aktif.</p>
+          )}
+        </div>
+
+        <div className="home-board-footer">
+          <a href="/tentang-kami" className="button-outline-green">
+            {isEnglish ? "View All Board Members" : "Lihat Semua Pengurus"}
+            <ArrowRight size={16} />
+          </a>
+        </div>
       </section>
 
       <section className="home-products section-wrap" id="produk">
